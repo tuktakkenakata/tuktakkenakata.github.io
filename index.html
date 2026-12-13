@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="bn-BD" href="https://tuktakkenakata.github.io/">
 <link rel="alternate" hreflang="x-default" href="https://tuktakkenakata.github.io/">
 <meta property="og:title" content="টুকটাক কেনাকাটা | অনলাইন শপ – ক্যাশ অন ডেলিভারি">
-<meta property="og:description" content="টুকটাক কেনাকাটা — পোশাক থেকে দৈনন্দিন সবকিছু এক জায়গায়। সারা দেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি। পছন্দের পণ্যে অর্ডার করুন চাপুন, WhatsApp-এ Send করলেই অর্ডার সম্পন্ন।">
+<meta property="og:description" content="টুকটাক কেনাকাটা — পোশাক থেকে দৈনন্দিন সবকিছু এক জায়গায়। সারা দেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি। পছন্দের পণ্যে অর্ডার করুন চাপুন, নাম-ঠিকানা দিয়ে অর্ডার নিশ্চিত করলেই অর্ডার সম্পন্ন।">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tuktakkenakata.github.io/">
 <meta property="og:site_name" content="টুকটাক কেনাকাটা">
@@ -282,6 +282,9 @@ form.order h3{font-size:18px;color:var(--navy)}
   background:var(--green);color:#fff;border:1px solid #0d6e3a;border-radius:11px;padding:14px;
   font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 4px 14px rgba(18,140,75,.3)}
 .wabtn:active{background:#0d6e3a}
+.wabtn.secondary{background:#fff;color:var(--green);border:1.5px solid var(--green);box-shadow:none}
+.wabtn.secondary:active{background:#e2f4e9}
+.confirm:disabled{opacity:.65;cursor:wait}
 .wabtn svg{width:22px;height:22px;flex:none}
 .copybtn{width:100%;background:var(--lightbtn);border:0;color:var(--navy);
   border-radius:11px;padding:13px;font-weight:700;font-size:16px;margin-top:10px}
@@ -331,7 +334,7 @@ form.order h3{font-size:18px;color:var(--navy)}
   <div class="steps">
     <span class="step"><span class="n">১</span> পণ্যে “অর্ডার করুন” চাপুন</span>
     <span class="step"><span class="n">২</span> নাম, মোবাইল ও ঠিকানা লিখুন</span>
-    <span class="step"><span class="n">৩</span> WhatsApp-এ Send চাপলেই শেষ</span>
+    <span class="step"><span class="n">৩</span> “অর্ডার নিশ্চিত করুন” চাপলেই শেষ</span>
   </div>
 
   <div class="toolbar">
@@ -380,7 +383,7 @@ form.order h3{font-size:18px;color:var(--navy)}
       <details class="faq-item">
         <summary><span class="q">কীভাবে অর্ডার করবো?</span><span class="plus">+</span></summary>
         <div class="faq-a">
-          <p>খুব সহজ! পছন্দের পণ্যে "অর্ডার করুন" চাপুন, নাম, মোবাইল নম্বর ও ঠিকানা লিখুন, তারপর সবুজ বাটনে চাপ দিলেই অর্ডারটি WhatsApp-এ চলে যাবে — সেখানে Send চাপলেই অর্ডার সম্পন্ন। চাইলে সরাসরি WhatsApp-এও অর্ডার করতে পারেন: ০১৯১৭-৪২৮০৮৬।</p>
+          <p>খুব সহজ! পছন্দের পণ্যে "অর্ডার করুন" চাপুন, নাম, মোবাইল নম্বর ও ঠিকানা লিখে "অর্ডার নিশ্চিত করুন" চাপলেই অর্ডারটি সরাসরি আমাদের কাছে পৌঁছে যাবে — আমরা কল করে নিশ্চিত করবো। চাইলে সরাসরি WhatsApp-এও অর্ডার করতে পারেন: ০১৯১৭-৪২৮০৮৬।</p>
           <button type="button" class="copy-reply">উত্তরটি কপি করুন</button>
         </div>
       </details>
@@ -483,17 +486,17 @@ form.order h3{font-size:18px;color:var(--navy)}
     </div>
     <div class="success" id="successView">
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <h3 style="font-size:22px;color:var(--navy)">প্রায় শেষ!</h3>
-      <p style="color:var(--muted);margin:8px 0 0">WhatsApp খুলেছে — সেখানে <b>Send</b> চাপলেই অর্ডারটি দোকানে পৌঁছে যাবে। WhatsApp না খুললে নিচের সবুজ বাটনে চাপুন।</p>
+      <h3 style="font-size:22px;color:var(--navy)" id="successTitle">অর্ডার পৌঁছেছে!</h3>
+      <p style="color:var(--muted);margin:8px 0 0" id="successMsg">আমরা কল করে নিশ্চিত করবো।</p>
       <div class="summary" id="summary"></div>
-      <a class="wabtn" id="waBtn" href="https://wa.me/8801917428086" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp-এ অর্ডার পাঠান</a>
+      <a class="wabtn" id="waBtn" href="https://wa.me/8801917428086" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="waBtnLabel">চাইলে WhatsApp-এও জানান (ঐচ্ছিক)</span></a>
       <button class="copybtn" id="copyBtn">অথবা অর্ডারের বিবরণ কপি করুন</button>
       <button class="again" id="againBtn">আরও কেনাকাটা করুন</button>
     </div>
   </div>
   <div class="drawer-foot" id="drawerFoot" style="display:none">
     <div class="ftotal"><span>সর্বমোট (ডেলিভারিসহ)</span><b id="footTotal">৳০</b></div>
-    <button type="submit" form="orderForm" class="confirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp-এ অর্ডার পাঠান</button>
+    <button type="submit" form="orderForm" class="confirm" id="confirmBtn">অর্ডার নিশ্চিত করুন</button>
   </div>
 </aside>
 
@@ -768,12 +771,62 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
   var waUrl = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(orderText);
   document.getElementById("summary").textContent = orderText;
   document.getElementById("waBtn").href = waUrl;
-  document.getElementById("cartView").style.display = "none";
-  document.getElementById("drawerFoot").style.display = "none";
-  document.getElementById("successView").style.display = "block";
-  document.getElementById("drawerTitle").textContent = "অর্ডার সম্পন্ন";
-  drawer.querySelector(".drawer-body").scrollTop = 0;
-  window.open(waUrl, "_blank");
+
+  var confirmBtn = document.getElementById("confirmBtn");
+  if (confirmBtn.disabled) return;
+  confirmBtn.disabled = true;
+  confirmBtn.textContent = "অর্ডার পাঠানো হচ্ছে…";
+
+  function showResult(ok){
+    var waBtn = document.getElementById("waBtn");
+    if (ok){
+      document.getElementById("successTitle").textContent = "অর্ডার পৌঁছেছে!";
+      document.getElementById("successMsg").textContent = "আমরা কল করে নিশ্চিত করবো।";
+      document.getElementById("waBtnLabel").textContent = "চাইলে WhatsApp-এও জানান (ঐচ্ছিক)";
+      waBtn.classList.add("secondary");
+      document.getElementById("drawerTitle").textContent = "অর্ডার সম্পন্ন";
+    } else {
+      document.getElementById("successTitle").textContent = "অর্ডারটি এখনো পৌঁছায়নি";
+      document.getElementById("successMsg").innerHTML =
+        "ইন্টারনেটের সমস্যায় অর্ডারটি সরাসরি পাঠানো যায়নি। নিচের সবুজ বাটনে চেপে WhatsApp-এ <b>Send</b> করলেই অর্ডারটি আমাদের কাছে পৌঁছে যাবে।";
+      document.getElementById("waBtnLabel").textContent = "WhatsApp-এ অর্ডার পাঠান";
+      waBtn.classList.remove("secondary");
+      document.getElementById("drawerTitle").textContent = "WhatsApp-এ পাঠান";
+    }
+    document.getElementById("cartView").style.display = "none";
+    document.getElementById("drawerFoot").style.display = "none";
+    document.getElementById("successView").style.display = "block";
+    drawer.querySelector(".drawer-body").scrollTop = 0;
+    confirmBtn.disabled = false;
+    confirmBtn.textContent = "অর্ডার নিশ্চিত করুন";
+  }
+
+  var payload = {
+    _subject: "টুকটাক কেনাকাটা — নতুন অর্ডার",
+    _template: "table",
+    name: name,
+    mobile: phone,
+    address: addr,
+    "order details": orderText,
+    total: money(sub + del) + " (ক্যাশ অন ডেলিভারি)"
+  };
+  var controller = ("AbortController" in window) ? new AbortController() : null;
+  var timer = controller ? setTimeout(function(){ controller.abort(); }, 15000) : null;
+  fetch("https://formsubmit.co/ajax/hasanulmurshed247560@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload),
+    signal: controller ? controller.signal : undefined
+  }).then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json().catch(function(){ return {}; });
+  }).then(function(data){
+    if (timer) clearTimeout(timer);
+    showResult(!!data && (data.success === true || data.success === "true"));
+  }).catch(function(){
+    if (timer) clearTimeout(timer);
+    showResult(false);
+  });
 });
 
 document.getElementById("copyBtn").onclick = function(){
